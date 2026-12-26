@@ -1,0 +1,135 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  overflow: hidden;
+  font-family: monospace;
+}
+
+canvas {
+  display: block;
+}
+
+/* ── VHS scanline overlay ── */
+#vhs {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0,0,0,0.04) 0px,
+    rgba(0,0,0,0.04) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* ── HUD wrapper ── */
+#ui {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+/* ── Crosshair ── */
+#crosshair {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px; height: 10px;
+}
+#crosshair::before,
+#crosshair::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 200, 0.3);
+}
+#crosshair::before { width: 1px; height: 100%; left: 50%; }
+#crosshair::after  { height: 1px; width: 100%; top: 50%; }
+
+/* ── Time lost ── */
+#time-lost {
+  position: absolute;
+  top: 18px; left: 18px;
+  font-size: 9px;
+  color: rgba(200, 190, 120, 0.25);
+  letter-spacing: 0.1em;
+}
+
+/* ── Stamina (sprint) bar ── */
+#stamina-wrap {
+  position: absolute;
+  top: 46px; right: 18px;
+}
+#stamina-label {
+  font-size: 9px;
+  color: rgba(200, 190, 120, 0.3);
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+  text-align: right;
+}
+#stamina-bar {
+  width: 70px; height: 2px;
+  background: rgba(255, 255, 200, 0.08);
+  border: 0.5px solid rgba(255, 255, 200, 0.12);
+}
+#stamina-fill {
+  height: 100%;
+  background: rgba(255, 195, 60, 0.45);
+}
+
+/* ── Bottom controls hint ── */
+#hud {
+  position: absolute;
+  bottom: 20px; left: 50%;
+  transform: translateX(-50%);
+  color: rgba(200, 200, 140, 0.4);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+
+/* ── Start screen ── */
+#start-screen {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: #131000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: rgba(220, 210, 140, 0.85);
+  cursor: pointer;
+}
+#start-screen h1 {
+  font-family: monospace;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  margin-bottom: 6px;
+  text-shadow: 0 0 30px rgba(255, 240, 80, 0.3);
+}
+#start-screen p {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: rgba(180, 170, 100, 0.45);
+  margin-bottom: 48px;
+}
+#start-screen .hint {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: rgba(180, 170, 100, 0.4);
+  animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0.3; }
+  50%       { opacity: 1;   }
+}
